@@ -15,10 +15,7 @@ def solve_one(data):
     n, m = data[0], data[1]
     if n == 1:
         return "0"
-    edges = sorted(
-        (data[i + 2], data[i], data[i + 1])
-        for i in range(2, len(data), 3)
-    )
+    edges = sorted(zip(data[4::3], data[2::3], data[3::3]))
     parent = list(range(n))
     rank = bytearray(n)
     total = 0
